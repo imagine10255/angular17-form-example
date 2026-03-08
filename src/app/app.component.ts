@@ -40,6 +40,7 @@ export class AppComponent {
    * 送出表單（由 formValidSubmit 驗證通過後觸發）
    */
   submit(): void {
-    console.log('submit payload', this.form.getRawValue());
+    const formData = this.form.getRawValue();
+    console.log('submit payload', formData);
   }
 }
