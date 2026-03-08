@@ -18,7 +18,7 @@
   </div>
 
   <!-- 單一 form 包住所有子元件 -->
-  <form [formGroup]="form" formValidSubmit (validSubmit)="submit()">
+  <form [formGroup]="form" formValidSubmit (validSubmit)="submit($event)">
 
     <!-- 頁籤一：個人資訊 -->
     @if (activeTab() === 0) {

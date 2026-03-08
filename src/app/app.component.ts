@@ -38,9 +38,9 @@ export class AppComponent {
 
   /**
    * 送出表單（由 formValidSubmit 驗證通過後觸發）
+   * @param formData - 驗證通過的表單資料
    */
-  submit(): void {
-    const formData = this.form.getRawValue();
+  submit(formData: typeof this.form.value): void {
     console.log('submit payload', formData);
   }
 }
