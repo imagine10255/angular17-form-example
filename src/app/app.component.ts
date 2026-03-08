@@ -3,11 +3,12 @@ import { JsonPipe } from '@angular/common';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PersonalFormComponent } from './personal-form/personal-form.component';
 import { ContactFormComponent } from './contact-form/contact-form.component';
+import { FormValidSubmitDirective } from './directives/form-valid-submit.directive';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [ReactiveFormsModule, JsonPipe, PersonalFormComponent, ContactFormComponent],
+  imports: [ReactiveFormsModule, JsonPipe, PersonalFormComponent, ContactFormComponent, FormValidSubmitDirective],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss'
 })
@@ -36,15 +37,9 @@ export class AppComponent {
   }
 
   /**
-   * 送出表單，驗證失敗時觸發欄位錯誤顯示
+   * 送出表單（由 formValidSubmit 驗證通過後觸發）
    */
   submit(): void {
-    this.form.markAllAsTouched();
-    this.form.updateValueAndValidity();
-
-    if (this.form.invalid) {
-      return;
-    }
     console.log('submit payload', this.form.getRawValue());
   }
 }
