@@ -27,19 +27,24 @@ export class AppComponent {
 
   constructor(private fb: FormBuilder) {}
 
+  /**
+   * 切換目前的頁籤
+   * @param index - 頁籤索引
+   */
   switchTab(index: number): void {
     this.activeTab.set(index);
   }
 
+  /**
+   * 送出表單，驗證失敗時觸發欄位錯誤顯示
+   */
   submit(): void {
     this.form.markAllAsTouched();
     this.form.updateValueAndValidity();
 
     if (this.form.invalid) {
-      alert('表單驗證未通過，請檢查各頁籤欄位。');
       return;
     }
     console.log('submit payload', this.form.getRawValue());
-    alert('送出成功！請開 console 檢視 payload');
   }
 }

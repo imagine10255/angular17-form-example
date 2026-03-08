@@ -1,0 +1,22 @@
+<fieldset>
+  <legend>個人資訊</legend>
+
+  <div class="form-group">
+    <label for="name">姓名 *</label>
+    <input id="name" formControlName="name" placeholder="請輸入姓名" />
+    @if (group.get('name')?.hasError('required') && group.get('name')?.touched) {
+      <span class="error">姓名為必填</span>
+    }
+    @if (group.get('name')?.hasError('maxlength') && group.get('name')?.touched) {
+      <span class="error">姓名不得超過 50 字</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="birthday">生日 *</label>
+    <input id="birthday" type="date" formControlName="birthday" />
+    @if (group.get('birthday')?.hasError('required') && group.get('birthday')?.touched) {
+      <span class="error">請選擇生日</span>
+    }
+  </div>
+</fieldset>

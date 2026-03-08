@@ -1,0 +1,38 @@
+fieldset {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+legend {
+  font-weight: bold;
+}
+
+.form-group {
+  margin-bottom: 12px;
+
+  label {
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+
+    &.ng-invalid.ng-touched {
+      border-color: red;
+    }
+  }
+
+  .error {
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
+    display: block;
+  }
+}
