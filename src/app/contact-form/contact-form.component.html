@@ -3,7 +3,7 @@
 
   <div class="form-group">
     <label for="email">Email</label>
-    <input id="email" type="email" formControlName="email" placeholder="example@domain.com" />
+    <input id="email" type="email" [formControl]="email" placeholder="example@domain.com" />
     @if (group.get('email')?.hasError('email') && group.get('email')?.touched) {
       <span class="error">Email 格式不正確</span>
     }

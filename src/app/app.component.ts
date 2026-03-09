@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { JsonPipe } from '@angular/common';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {FormBuilder, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import { PersonalFormComponent } from './personal-form/personal-form.component';
 import { ContactFormComponent } from './contact-form/contact-form.component';
 import { FormValidSubmitDirective } from './directives/form-valid-submit.directive';
+import {Form1} from "./model";
 
 @Component({
   selector: 'app-root',
@@ -15,7 +16,8 @@ import { FormValidSubmitDirective } from './directives/form-valid-submit.directi
 export class AppComponent {
   activeTab = signal(0);
 
-  form = this.fb.group({
+
+  form: FormGroup<Form1> = this.fb.group({
     personal: this.fb.group({
       name: this.fb.nonNullable.control('', [Validators.required, Validators.maxLength(50)]),
       birthday: this.fb.nonNullable.control('', [Validators.required])
